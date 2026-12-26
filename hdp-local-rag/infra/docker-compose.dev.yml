@@ -3,6 +3,7 @@ version: '3.8'
 
 services:
   backend:
+    profiles: ["retired"]
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -26,6 +27,7 @@ services:
       retries: 3
 
   frontend:
+    profiles: ["retired"]
     build:
       context: ./frontend
       dockerfile: Dockerfile
@@ -41,6 +43,7 @@ services:
     restart: unless-stopped
 
   redis:
+    profiles: ["retired"]
     image: redis/redis-stack:latest
     container_name: hermezgan_redis
     ports:

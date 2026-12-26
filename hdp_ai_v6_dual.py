@@ -5,7 +5,14 @@
 هوش مصنوعی حرفه‌ای با پشتیبانی از دو دیتابیس:
   1. bandari.db - واژگان و گویش بندری
   2. hormozgan_master_final.db - اطلاعات جغرافیایی و گردشگری هرمزگان
+
+Retired duplicate. The supported implementation is backend/hdp_ai_v6_dual.py.
 """
+
+if __name__ == "__main__":
+    raise SystemExit(
+        "This root-level engine is retired. Use backend/hdp_ai_v6_dual.py through the API."
+    )
 
 import sqlite3
 import json

@@ -19,20 +19,6 @@ const chatService = {
     }
   },
 
-  getChatHistory: async (userId) => {
-    try {
-      return await chatApi.history(userId);
-    } catch (error) {
-      throw error;
-    }
-  },
-
-  deleteMessage: async (messageId) => {
-    throw new Error(
-      `deleteMessage(${messageId}) is not implemented by the current chat API`
-    );
-  },
-
   simulateTyping: (duration = 1000) => {
     return new Promise(resolve => setTimeout(resolve, duration));
   },

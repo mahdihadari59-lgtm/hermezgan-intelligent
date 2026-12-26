@@ -20,7 +20,7 @@ const useChat = (sessionId = null) => {
       const response = await chatService.sendMessage(text, 'user123', location?.lat, location?.lng, currentSessionId);
       if (response.session_id && !currentSessionId) setCurrentSessionId(response.session_id);
       await new Promise(resolve => setTimeout(resolve, 800 + Math.random() * 1200));
-      dispatch(addMessage({ text: response.response || 'متأسفانه نتوانستم پاسخ دهم.', sender: 'bot', timestamp: Date.now(), avatar: '🌊', intent: response.intent, suggestions: response.suggestions }));
+      dispatch(addMessage({ text: response.answer || response.response || 'متأسفانه نتوانستم پاسخ دهم.', sender: 'bot', timestamp: Date.now(), avatar: '🌊', intent: response.intent, suggestions: response.suggestions }));
       return response;
     } catch (error) {
       dispatch(addMessage({ text: '❌ خطایی رخ داد. لطفاً دوباره تلاش کنید.', sender: 'bot', timestamp: Date.now(), avatar: '🌊' }));

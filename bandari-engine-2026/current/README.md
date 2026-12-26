@@ -1,5 +1,8 @@
 # Bandari Engine v4.2
 
+> Archived and retired. Its `npm start` command is disabled; use the
+> canonical HDP chat API instead.
+
 موتور پردازش و ترجمه گویش بندری — معماری ۸ لایه‌ای + دیکشنری ۹-گویشی.
 
 ## نصب و اجرا

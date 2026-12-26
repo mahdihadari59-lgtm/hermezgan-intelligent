@@ -1,28 +1,10 @@
 #!/usr/bin/env python3
-"""
-server.py — minimal REST API over geo.db, pure stdlib (http.server).
+"""Retired standalone spatial API; use the canonical FastAPI app instead."""
+if __name__ == "__main__":
+    raise SystemExit(
+        "This spatial API entrypoint is retired. Run the canonical FastAPI app instead."
+    )
 
-Matches the endpoint contract already expected by the frontend's
-src/services/mapApi.js:
-
-    GET  /api/v1/map/traffic?north=&south=&east=&west=
-    GET  /api/v1/map/cameras?north=&south=&east=&west=
-    GET  /api/v1/map/hospitals?north=&south=&east=&west=
-    GET  /api/v1/map/fuel?north=&south=&east=&west=
-    GET  /api/v1/map/tourism?north=&south=&east=&west=
-    POST /api/v1/map/cameras/<id>/report
-    GET  /api/v1/map/nearby?table=&lat=&lng=&radius_km=&k=   (bonus, generic)
-
-Deliberately NOT open by default: if HDP_API_KEY is set, every request must
-send `X-API-Key: <value>` — this was flagged in a prior HDP audit as a
-recurring gap ("unauthenticated open CORS server"). CORS origin is also
-locked to HDP_ALLOWED_ORIGIN (default: no CORS headers at all, i.e. same-
-origin only) instead of `*`.
-
-This is intentionally a stdlib http.server, not Flask/FastAPI, to match
-HDP's dependency policy. It's single-process; put it behind a real reverse
-proxy (nginx) for production concurrency/TLS.
-"""
 import json
 import os
 import re
@@ -160,17 +142,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    if not API_KEY:
-        print(
-            "WARNING: HDP_API_KEY is not set — this server is running WITHOUT "
-            "authentication. Set HDP_API_KEY before exposing it beyond localhost."
-        )
-    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-    print(f"HDP geo API listening on :{PORT} (db={DB_PATH})")
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        server.shutdown()
+    raise SystemExit(
+        "This spatial API entrypoint is retired. Run the canonical FastAPI app instead."
+    )
 
 
 if __name__ == "__main__":
