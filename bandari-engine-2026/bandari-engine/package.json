@@ -4,8 +4,8 @@
   "description": "Bandari Dialect Engine - 8-Layer Architecture (Dialect Detection, Dictionary, Morphology, Grammar, Intent, Context, RAG, LLM)",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node --watch index.js"
+    "start": "node ../retired.js",
+    "dev": "node ../retired.js"
   },
   "dependencies": {
     "express": "^4.18.2",

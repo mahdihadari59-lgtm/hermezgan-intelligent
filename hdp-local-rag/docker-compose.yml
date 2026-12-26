@@ -5,6 +5,7 @@ services:
   # PostgreSQL Database (Primary operational database)
   # ============================================================
   postgres:
+    profiles: ["retired"]
     image: postgres:15-alpine
     container_name: hdp-postgres
     environment:
@@ -28,6 +29,7 @@ services:
   # Redis Cache & Session Store
   # ============================================================
   redis:
+    profiles: ["retired"]
     image: redis:7-alpine
     container_name: hdp-redis
     command: redis-server --appendonly yes --requirepass hermezgan_redis_password
@@ -47,6 +49,7 @@ services:
   # FastAPI Backend
   # ============================================================
   backend:
+    profiles: ["retired"]
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -115,6 +118,7 @@ services:
   # React Frontend
   # ============================================================
   frontend:
+    profiles: ["retired"]
     build:
       context: ./frontend
       dockerfile: Dockerfile
@@ -136,6 +140,7 @@ services:
   # Bandari Engine (Language Processing)
   # ============================================================
   bandari-engine:
+    profiles: ["retired"]
     build:
       context: ./bandari-engine-2026/bandari-engine
       dockerfile: Dockerfile
@@ -153,6 +158,7 @@ services:
   # MLflow Tracking Server
   # ============================================================
   mlflow:
+    profiles: ["retired"]
     image: ghcr.io/mlflow/mlflow:v2.10.0
     container_name: hdp-mlflow
     environment:
@@ -170,6 +176,7 @@ services:
   # Prometheus Monitoring
   # ============================================================
   prometheus:
+    profiles: ["retired"]
     image: prom/prometheus:latest
     container_name: hdp-prometheus
     volumes:

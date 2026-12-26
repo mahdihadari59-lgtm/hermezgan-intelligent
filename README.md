@@ -2,11 +2,16 @@
 
 سیستم دانش‌گراف هوشمند شهر بندرعباس — پلتفرم هوشمند شهری برای استان هرمزگان، شامل موتور جستجوی دانش، گراف دانش، سیستم مسیریابی و ترافیک، تشخیص گویش بندری، و دستیار هوش مصنوعی مکالمه‌ای.
 
+> **مرجع واحد پروژه:** اجرای فعال از `backend/` و `frontend/` انجام
+> می‌شود؛ موتور چت مرجع `backend/hdp_ai_v6_dual.py` است. پوشه‌های نسخه‌ای،
+> بکاپ و `hdp-local-rag/` آرشیوی و خارج از مسیر اجرا هستند. جزئیات در
+> [`docs/SOURCE_OF_TRUTH.md`](docs/SOURCE_OF_TRUTH.md).
+
 ## ⚙️ ویژگی‌های اصلی
 
 - **Copilot Gateway** — پردازش هوشمند پیام با تشخیص نیت (Intent Detection) و جستجو در ۱۰۵+ جدول پایگاه‌داده (بیش از ۵۶۰ هزار رکورد)
 - **موتور دانش‌گراف** — جستجوی ترکیبی (Knowledge + Graph + Vector) با پشتیبانی از FTS5
-- **موتور بندری (Bandari Engine)** — سرویس داخلی Python/FastAPI برای تشخیص لهجه، ترجمه، و پردازش زبانی گویش بندری (۹ گویش هرمزگانی)
+- **پردازش بندری** — پردازش و جستجوی واژگان بندری از پایگاه داده محلی در مسیر چت
 - **تشخیص گفتار (Voice/STT)** — تبدیل گفتار به متن آفلاین با Vosk، ترکیب‌شده با پردازش گویش بندری
 - **دستیار هوش مصنوعی** — یکپارچه با Gemini API برای پاسخ‌گویی مکالمه‌ای
 - **سیستم مسیریابی و ترافیک** — اطلاعات جاده‌ها، نقاط حادثه‌خیز، دوربین‌ها، و وضعیت ترافیک زنده
@@ -17,48 +22,24 @@
 
 - **بک‌اند:** Python (FastAPI) + Pydantic v2
 - **پایگاه‌داده:** SQLite (معماری چند-دیتابیسی: core, graph, knowledge, geo, media, events, search, vector)
-- **فرانت‌اند:** React (Vite) + Zustand
+- **فرانت‌اند:** React (Create React App / react-app-rewired) + Redux
 - **محیط اجرا:** Termux (Android/aarch64) — offline-first، بدون وابستگی اجباری به سرویس‌های ابری
 - **هوش مصنوعی:** Google Gemini API (مدل: `gemini-flash-latest`)
 - **تشخیص گفتار:** Vosk (آفلاین)
 - **تبدیل متن به گفتار:** ElevenLabs API
 
-## 📂 ساختار پروژه
+## 📂 ساختار مرجع پروژه
 
 ```
 hermezgan-intelligent/
-├── backend/                      # Python FastAPI Backend
-│   ├── app/
-│   │   ├── main.py              # Entry point
-│   │   ├── api/
-│   │   │   └── v1/              # API Routes
-│   │   ├── services/            # Business logic
-│   │   ├── models/              # Database schemas
-│   │   ├── database.py          # DB connection
-│   │   └── utils/               # Utilities
-│   ├── requirements.txt
-│   ├── requirements-full.txt
-│   └── Dockerfile
-├── frontend/                     # React Frontend (Vite)
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── store/              # Zustand state
-│   │   ├── utils/
-│   │   └── App.jsx
-│   ├── package.json
-│   └── Dockerfile
-├── HermezganMobile/              # React Native (Expo)
-│   ├── app/
-│   ├── app.json
-│   └── package.json
-├── docker-compose.yml
-├── .env.example
-└── docs/
-    ├── ARCHITECTURE.md
-    ├── INSTALL.md
-    ├── API.md
-    └── CHANGELOG.md
+├── backend/app/main.py          # تنها ورودی FastAPI
+├── backend/app/api/chat.py      # POST /api/v1/chat
+├── backend/hdp_ai_v6_dual.py    # موتور مرجع دانش و پردازش بندری
+├── backend/app/services/        # منطق سرویس و یکپارچه‌سازی دانش
+├── frontend/                    # برنامه وب React
+├── database/                    # طرح‌ها و مهاجرت‌های پایگاه داده
+├── scripts/                     # ابزارهای ورود داده و نگهداری
+└── docs/SOURCE_OF_TRUTH.md      # مالکیت مسیرها و آرشیوها
 ```
 
 ## 🚀 نصب و راه‌اندازی
@@ -114,60 +95,42 @@ GEMINI_API_KEY=your_gemini_api_key_here
 # ElevenLabs TTS
 ELEVENLABS_API_KEY=your_elevenlabs_api_key_here
 
-# Services Configuration
-BACKEND_PORT=8001
-FRONTEND_PORT=5173
+# API Configuration
+API_PORT=8000
 PYTHONPATH=.
 ```
 
 ⚠️ **هرگز کلیدهای API را در چت یا کامیت‌های گیت به اشتراک نگذارید!**
 
-#### 3️⃣ نصب وابستگی‌های بک‌اند
+#### 3️⃣ نصب مستقیم وابستگی‌ها
+
 ```bash
-cd backend
-
-# نصب محدود (پایه)
-pip install -r requirements.txt
-
-# یا نصب کامل (شامل Gemini, ElevenLabs, Vosk, ...)
-pip install -r requirements-full.txt
+bash install.sh
 ```
 
-#### 4️⃣ نصب وابستگی‌های فرانت‌اند (اختیاری)
+این فرمان محیط مجازی Python را در `backend/.venv` می‌سازد، وابستگی‌های
+قفل‌شدهٔ فرانت‌اند را نصب می‌کند و از مسیرهای آرشیوی عبور نمی‌کند.
+
+#### 4️⃣ اجرای API (مسیر مرجع)
+
 ```bash
-cd frontend
-npm install
+npm start
 ```
 
-#### 5️⃣ اجرای سرور
+API روی `http://localhost:8000` بالا می‌آید.
+مستندات تعاملی API در `http://localhost:8000/docs` قابل مشاهده است.
+
+#### 5️⃣ اجرای فرانت‌اند (در ترمینال دوم)
 ```bash
-cd backend
-python -m app.main
+npm start --prefix frontend
 ```
 
-سرور روی `http://localhost:8001` بالا می‌آید.
-مستندات تعاملی API در `http://localhost:8001/docs` قابل مشاهده است.
-
-#### 6️⃣ اجرای فرانت‌اند (اختیاری، در ترمینال دوم)
-```bash
-cd frontend
-npm run dev
-```
-
-فرانت‌اند روی `http://localhost:5173` بالا می‌آید.
+فرانت‌اند روی `http://localhost:3000` بالا می‌آید.
 
 ## 🐳 راه‌اندازی با Docker
 
-```bash
-# ساخت و اجرای تمام سرویس‌ها
-docker-compose up --build
-
-# اجرا در پس‌زمینه
-docker-compose up -d
-
-# متوقف کردن
-docker-compose down
-```
+فایل‌های Compose باقی‌مانده برای توپولوژی‌های قدیمی/جایگزین هستند و با
+profile برابر `retired` غیرفعال شده‌اند؛ از مسیر مرجع بالا استفاده کنید.
 
 ## 📡 اندپوینت‌های کلیدی
 
@@ -175,14 +138,13 @@ docker-compose down
 |------|--------|
 | `GET /api/v1/health/` | بررسی سلامت سرویس |
 | `GET /api/v1/traffic/` | وضعیت ترافیک |
-| `POST /api/v1/copilot/message` | پردازش پیام از طریق Copilot Gateway |
+| `POST /api/v1/chat` | مسیر مرجع پردازش پیام |
 | `GET /api/v1/copilot/health` | سلامت دیتابیس Copilot |
 | `POST /api/v1/ai/chat` | چت با دستیار Gemini |
 | `GET /api/v1/ai/status` | وضعیت سرویس Gemini |
-| `GET /api/v1/tts/status` | وضعیت سر��یس TTS |
-| `POST /api/v1/bandari-voice/transcribe` | تبدیل گفتار به متن (Vosk) |
-| `POST /api/v1/bandari-voice/transcribe-and-process` | گفتار → متن → تشخیص لهجه → ترجمه |
-| `GET /api/v1/bandari-voice/status` | وضعیت سرویس گفتار بندری |
+| `GET /api/v1/tts/status` | وضعیت سرویس TTS |
+| `POST /api/v1/voice/recognize` | تبدیل گفتار به متن (Vosk) |
+| `GET /api/v1/voice/status` | وضعیت تشخیص گفتار |
 
 ## 🧪 تست و اعتبارسنجی
 
@@ -199,10 +161,9 @@ npm test
 ## 🐞 عیب‌یابی رایج
 
 ### ❌ خطا: `ModuleNotFoundError: No module named 'app'`
-**راه‌حل:** دستور را از مسیر `backend/` (نه `backend/app/`) اجرا کنید:
+**راه‌حل:** از ریشه مخزن، مسیر مرجع را اجرا کنید:
 ```bash
-cd backend
-python -m app.main
+npm start
 ```
 
 ### ❌ خطا: `SyntaxError` در ابتدای فایل
@@ -228,13 +189,13 @@ curl -s "https://generativelanguage.googleapis.com/v1beta/models?key=${GOOGLE_AP
 ```
 سپس در `backend/app/api/v1/gemini.py` نام مدل را به‌روزرسانی کنید (پیشنهاد: `gemini-flash-latest`).
 
-### ❌ خطا: `Port 8001 already in use`
+### ❌ خطا: `Port 8000 already in use`
 **راه‌حل:**
 ```bash
 # پیدا کردن فرایند اشغال‌کننده
-lsof -i :8001
+lsof -i :8000
 # یا در Termux:
-netstat -tulpn | grep 8001
+netstat -tulpn | grep 8000
 
 # کشتن فرایند
 kill -9 <PID>
@@ -246,19 +207,15 @@ kill -9 <PID>
 # حذف lock file
 rm hermozgan_master_final.db-journal
 
-# یا بازراه‌اندازی سرویس
-pkill -f "python -m app.main"
-sleep 2
-python -m app.main
+# یا بازراه‌اندازی سرویس با Ctrl+C و:
+npm start
 ```
 
 ### ❌ خطا: `npm ci` lock file ناسازگار
 **راه‌حل:**
 ```bash
 cd frontend
-rm package-lock.json
 npm install
-npm ci
 ```
 
 ## 📊 پایگاه‌داده

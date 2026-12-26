@@ -3,6 +3,7 @@ version: '3.8'
 
 services:
   backend:
+    profiles: ["retired"]
     image: ghcr.io/mahdihadari16-stack/hermezgan-backend:{{VERSION}}
     container_name: hermezgan_backend
     ports:
@@ -26,6 +27,7 @@ services:
       retries: 3
 
   frontend:
+    profiles: ["retired"]
     image: ghcr.io/mahdihadari16-stack/hermezgan-frontend:{{VERSION}}
     container_name: hermezgan_frontend
     ports:
@@ -39,6 +41,7 @@ services:
     restart: unless-stopped
 
   redis:
+    profiles: ["retired"]
     image: redis/redis-stack:latest
     container_name: hermezgan_redis
     ports:

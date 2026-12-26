@@ -1,16 +1,22 @@
 name=docs/ARCHITECTURE.md
-# Architecture summary for release
+# Architecture
 
-This document summarizes the runtime architecture for Hermezgan Intelligent platform.
+The supported application is the root project. Its runtime consists of:
 
-- API: FastAPI backend (backend/app)
-- Search Engine: hybrid engine in backend/engine (BM25+/TF-IDF/embedding)
-- Knowledge: ingestion scripts in scripts/ and data/knowledge_base.json (externalized in production)
-- Language engine: bandari-engine (Node)
-- Frontend: React app (frontend/)
-- Orchestration: docker-compose (infra/docker-compose.*.yml) and optional Kubernetes manifests in infra/k8s/
+- **API:** FastAPI application created in `backend/app/main.py`; routers are
+  registered there and exposed under `/api/v1`.
+- **Chat:** `POST /api/v1/chat` in `backend/app/api/chat.py` calls
+  `backend/app/services/chat_service.py`, which delegates to
+  `backend/hdp_ai_v6_dual.py` for Bandari-aware knowledge lookup and responses.
+- **Web:** React application in `frontend/`; its route tree is in
+  `frontend/src/router/index.jsx`.
+- **Bandari knowledge:** `backend/hdp_ai_v6_dual.py` uses the local
+  `backend/bandari.db`;
+  standalone Bandari service variants are not part of the active runtime.
 
-Deployment recommendations:
-- Use managed vector DB for scale (Weaviate/Pinecone) and Redis Stack for caching/local dev
-- Containerize each service and push to GHCR
-- Use secrets in GitHub Actions and runtime secret manager
+The canonical API startup command is `npm start` at the repository root.
+The web development server is started separately with `npm start` from
+`frontend/`. The archived `hdp-local-rag/` snapshot, old frontend trees, and
+standalone Bandari versions are not runtime sources. See
+[SOURCE_OF_TRUTH.md](SOURCE_OF_TRUTH.md) for the full ownership and retirement
+list.

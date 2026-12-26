@@ -1,25 +1,25 @@
 name=docs/INSTALL.md
-# Install and run (Release v1.0.0)
+# Install and run
 
 Prereqs:
-- Docker & docker-compose
-- Python 3.11 (for local dev)
-- Node 18 (for frontend/bandari engine builds)
+- Python 3.10 or newer
+- Node 18 (for the frontend)
 
-Local development with docker-compose:
+From the repository root, install both backend and frontend dependencies:
 
-  docker compose -f infra/docker-compose.dev.yml up --build
+  bash install.sh
 
-Backend local (without docker):
+The installer creates `backend/.venv`, installs `backend/requirements.txt`,
+and runs `npm ci` for `frontend/`.
 
-  cd backend
-  python -m venv .venv
-  source .venv/bin/activate
-  pip install -r requirements-full.txt
-  uvicorn app.main:app --reload
+Run the API from the repository root:
 
-Frontend local:
-
-  cd frontend
-  npm ci
   npm start
+
+Run the web client in a second terminal:
+
+  npm start --prefix frontend
+
+The API is served at `http://localhost:8000` and the frontend at
+`http://localhost:3000`. Historical Compose files and snapshot folders are
+not supported runtime paths; see `SOURCE_OF_TRUTH.md`.

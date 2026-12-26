@@ -1,4 +1,3 @@
-from app.api.v1.driver_assistant import router as driver_assistant_router
 # ============================================================
 # Hermezgan Intelligent - Safe Upgrade main.py
 # ============================================================
@@ -113,14 +112,6 @@ try:
 except Exception as e:
     logger.error(f"WebSocket: {e}")
 
-# Orchestrator (V3)
-try:
-    from app.api.orchestrator import router as orchestrator_v3_router
-    _safe_include_router(app, orchestrator_v3_router, prefix="/api/v1/orchestrator", tags=["Orchestrator"])
-    logger.info("V3 Orchestrator Router registered")
-except Exception as e:
-    logger.error(f"Orchestrator: {e}")
-
 # Voice Router
 try:
     from app.api.v1.voice import router as voice_router
@@ -203,7 +194,7 @@ async def health_check():
             "system": "/api/v1/system/status",
             "orchestrator": "/api/v1/orchestrator/health",
             "chat": "/api/v1/chat",
-            "orchestrator_v3": "/api/v1/orchestrator/chat",
+            "orchestrator": "/api/v1/orchestrator/chat",
             "copilot": "/api/v1/copilot/message",
             "weather": "/api/v1/weather/current",
             "routing": "/api/v1/routing/directions",
@@ -243,6 +234,6 @@ async def general_exception_handler(request, exc):
 if __name__ == "__main__":
     import uvicorn
     host = os.getenv("API_HOST", "0.0.0.0")
-    port = int(os.getenv("API_PORT", "8001"))
+    port = int(os.getenv("API_PORT", "8000"))
     logger.info(f"Starting on {host}:{port}")
     uvicorn.run("app.main:app", host=host, port=port, reload=True)

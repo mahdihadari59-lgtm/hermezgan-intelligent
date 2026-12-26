@@ -1,5 +1,8 @@
 # Bandari Engine v4.0
 
+> Archived and retired. Its `npm start` command is disabled; the supported
+> Bandari-aware experience is through the canonical HDP chat API.
+
 موتور پردازش و ترجمه گویش بندری — بازسازی‌شده با معماری ۸ لایه‌ای کامل (برخلاف v3.0 که فقط ۴ لایه از ۸ لایه‌ی طراحی‌شده را داشت).
 
 ## چه چیزی نسبت به v3.0 اضافه/اصلاح شد
