@@ -7,11 +7,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
 from contextlib import asynccontextmanager
+from pathlib import Path
 import os
 import logging
 import sqlite3
 
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 load_dotenv()
+from app.database_paths import HDP_DB_PATH
 
 logging.basicConfig(
     level=logging.INFO,
@@ -20,7 +23,7 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-DB_PATH = os.getenv("DB_PATH", "/data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db")
+DB_PATH = str(HDP_DB_PATH)
 
 
 def _safe_include_router(app: FastAPI, router, prefix: str, **kwargs):

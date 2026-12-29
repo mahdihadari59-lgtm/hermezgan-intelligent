@@ -7,11 +7,12 @@ import sqlite3
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import Optional, Dict, Any
+from app.database_paths import HDP_DB_PATH
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-DB_PATH = "/data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db"
+DB_PATH = str(HDP_DB_PATH)
 
 
 class OrchestratorRequest(BaseModel):

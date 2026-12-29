@@ -159,7 +159,7 @@ services:
   # ============================================================
   mlflow:
     profiles: ["retired"]
-    image: ghcr.io/mlflow/mlflow:v2.10.0
+    image: ghcr.io/mlflow/mlflow:v3.8.1
     container_name: hdp-mlflow
     environment:
       BACKEND_STORE_URI: sqlite:////mlflow/mlflow.db

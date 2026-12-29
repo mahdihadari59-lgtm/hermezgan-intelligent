@@ -9,6 +9,7 @@ config.py - تنظیمات اصلی برنامه
 
 from pydantic_settings import BaseSettings
 from typing import List, Optional
+from app.database_paths import HDP_DB_PATH, resolve_hdp_db_path
 
 
 class Settings(BaseSettings):
@@ -52,7 +53,7 @@ class Settings(BaseSettings):
     # ============================================================
     # تنظیمات دیتابیس
     # ============================================================
-    DATABASE_URL: str = "postgresql://user:password@localhost:5432/hermezgan_db"
+    DATABASE_URL: Optional[str] = None
     DB_POOL_SIZE: int = 10
     DB_MAX_OVERFLOW: int = 20
     DB_POOL_TIMEOUT: int = 30
@@ -155,7 +156,12 @@ class Settings(BaseSettings):
     # ============================================================
     # تنظیمات دیتابیس HDP
     # ============================================================
-    HDP_DB_PATH: str = "data//data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db"
+    HDP_DB_PATH: str = str(HDP_DB_PATH)
+
+    def model_post_init(self, __context) -> None:
+        self.HDP_DB_PATH = str(resolve_hdp_db_path(self.HDP_DB_PATH))
+        if self.DATABASE_URL is None:
+            self.DATABASE_URL = f"sqlite:///{self.HDP_DB_PATH}"
     
     class Config:
         """تنظیمات Pydantic"""

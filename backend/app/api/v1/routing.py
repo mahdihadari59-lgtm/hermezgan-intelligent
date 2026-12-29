@@ -4,6 +4,7 @@ from typing import Any, Optional
 
 from fastapi import APIRouter, HTTPException, Query
 
+from app.database_paths import HDP_DB_PATH
 from app.services.routing.osrm_service import osrm_service
 
 router = APIRouter(tags=["Routing"])
@@ -60,12 +61,7 @@ async def find_nearby(
     """
 
     import sqlite3
-    import os
-
-    db_path = os.getenv(
-        "DB_PATH",
-        "/data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db",
-    )
+    db_path = str(HDP_DB_PATH)
 
     try:
         conn = sqlite3.connect(db_path)

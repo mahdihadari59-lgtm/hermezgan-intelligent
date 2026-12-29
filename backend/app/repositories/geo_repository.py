@@ -5,6 +5,7 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from app.database_paths import HDP_DB_PATH, resolve_hdp_db_path
 
 
 _ALLOWED_GEO_TABLES = {
@@ -31,12 +32,12 @@ class GeoRepository:
             or backend_root / "geo.db"
         )
 
-        self.knowledge_db_path = Path(
+        self.knowledge_db_path = resolve_hdp_db_path(
             knowledge_db_path
             or os.getenv("KNOWLEDGE_DB_PATH")
             or os.getenv("HDP_DB_PATH")
             or os.getenv("DATABASE_PATH")
-            or backend_root / "hdp_v2_embedding_ok.db"
+            or HDP_DB_PATH
         )
 
     @contextmanager

@@ -3,9 +3,10 @@
 # ============================================================
 import sqlite3
 import os
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 import logging
 import math
+from app.database_paths import resolve_hdp_db_path
 
 logger = logging.getLogger(__name__)
 
@@ -21,34 +22,8 @@ def _haversine(lat1, lon1, lat2, lon2):
          math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon/2)**2)
     return R * 2 * math.asin(math.sqrt(a))
 
-# مسیر دیتابیس
-DB_PATH = os.getenv("DATABASE_PATH", "")
-
-# اگر در .env تنظیم نشده، مسیرهای احتمالی را بررسی کن
-if not DB_PATH or not os.path.exists(DB_PATH):
-    possible_paths = [
-        "../hormozgan_geo_project/hormozgan_data/hormozgan_geodata.db",
-        "hormozgan_data/hormozgan_geodata.db",
-        "/data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_geodata.db",
-        "/data/data/com.termux/files/home/hormozgan_geo_project/hormozgan.db",
-        os.path.expanduser("~/hormozgan_geo_project/hormozgan_data/hormozgan_geodata.db"),
-    ]
-    
-    for path in possible_paths:
-        if os.path.exists(path):
-            DB_PATH = path
-            logger.info(f"✅ دیتابیس در مسیر {DB_PATH} پیدا شد")
-            break
-    
-    if not DB_PATH:
-        logger.warning("⚠️ دیتابیس در هیچ مسیری یافت نشد")
-        # جستجوی خودکار
-        import subprocess
-        result = subprocess.run(['find', '/data/data/com.termux/files/home', '-name', 'hormozgan_geodata.db', '-type', 'f'], 
-                              capture_output=True, text=True)
-        if result.stdout.strip():
-            DB_PATH = result.stdout.strip().split('\n')[0]
-            logger.info(f"✅ دیتابیس با find پیدا شد: {DB_PATH}")
+# Keep DATABASE_PATH as a compatibility override for existing deployments.
+DB_PATH = str(resolve_hdp_db_path(os.getenv("DATABASE_PATH")))
 
 
 def get_db_connection():

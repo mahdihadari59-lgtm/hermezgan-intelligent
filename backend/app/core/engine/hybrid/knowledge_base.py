@@ -7,6 +7,7 @@ import logging
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 from collections import defaultdict
+from app.database_paths import HDP_DB_PATH
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +27,7 @@ class KnowledgeBase:
             return
         
         self._initialized = True
-        self.db_path = Path("/data/data/com.termux/files/home/hermezgan-intelligent-backup-20260729/backend//data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db")
+        self.db_path = HDP_DB_PATH
         self._conn = None
         self._connect()
         self._table_priority = self._get_table_priority()

@@ -2,12 +2,13 @@ from __future__ import annotations
 import json, os, sqlite3
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
+from app.database_paths import HDP_DB_PATH, resolve_hdp_db_path
 
-DEFAULT_DB = "/data/data/com.termux/files/home/hermezgan-intelligent-backup-20260729/backend//data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db"
+DEFAULT_DB = str(HDP_DB_PATH)
 
 class MemoryService:
     def __init__(self, db_path: Optional[str] = None, table: str = "hdp_orchestrator_memory") -> None:
-        self.db_path = db_path or os.getenv("HDP_RAG_DB_PATH") or DEFAULT_DB
+        self.db_path = str(resolve_hdp_db_path(db_path or os.getenv("HDP_RAG_DB_PATH")))
         self.table = table
         self._ram: Dict[str, List[Dict[str, Any]]] = {}
 

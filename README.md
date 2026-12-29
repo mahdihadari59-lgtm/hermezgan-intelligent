@@ -22,7 +22,7 @@
 
 - **بک‌اند:** Python (FastAPI) + Pydantic v2
 - **پایگاه‌داده:** SQLite (معماری چند-دیتابیسی: core, graph, knowledge, geo, media, events, search, vector)
-- **فرانت‌اند:** React (Create React App / react-app-rewired) + Redux
+- **فرانت‌اند:** React + Vite؛ Zustand و Redux Toolkit
 - **محیط اجرا:** Termux (Android/aarch64) — offline-first، بدون وابستگی اجباری به سرویس‌های ابری
 - **هوش مصنوعی:** Google Gemini API (مدل: `gemini-flash-latest`)
 - **تشخیص گفتار:** Vosk (آفلاین)
@@ -87,7 +87,7 @@ nano .env
 **متغیرهای ضروری:**
 ```env
 # Database
-DATABASE_URL=sqlite:///hermozgan_master_final.db
+HDP_DB_PATH=~/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db
 
 # Gemini AI
 GEMINI_API_KEY=your_gemini_api_key_here
@@ -98,6 +98,15 @@ ELEVENLABS_API_KEY=your_elevenlabs_api_key_here
 # API Configuration
 API_PORT=8000
 PYTHONPATH=.
+```
+
+مسیر واحد پایگاه دانش SQLite برابر با
+`~/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db` است.
+متغیر `HDP_DB_PATH` برای محیط‌های دیگر قابل override است؛ مقدار `~` هنگام
+بارگذاری تنظیمات به مسیر home کاربر گسترش می‌یابد. برای بازکردن همان فایل:
+
+```bash
+sqlite3 ~/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db
 ```
 
 ⚠️ **هرگز کلیدهای API را در چت یا کامیت‌های گیت به اشتراک نگذارید!**
@@ -148,15 +157,44 @@ profile برابر `retired` غیرفعال شده‌اند؛ از مسیر مر
 
 ## 🧪 تست و اعتبارسنجی
 
-```bash
-# تست بک‌اند
-cd backend
-pytest tests/
+گردش‌کار CI در هر `push` و `pull request` به شاخهٔ `main` اجرا می‌شود:
+تست‌های smoke بک‌اند، کامپایل کد Python و build تولیدی فرانت‌اند اصلی و
+برنامهٔ Neshan را بررسی می‌کند. نتیجهٔ هر اجرا در تب **Actions** و خلاصهٔ
+موفقیت buildها در Summary همان اجرا ثبت می‌شود.
 
-# تست فرانت‌اند
-cd frontend
-npm test
+```bash
+# بررسی بک‌اند (از ریشهٔ مخزن)
+PYTHONPATH=backend python -m pytest \
+  backend/tests/api/test_auth_api.py \
+  backend/tests/api/test_cameras_api.py \
+  backend/tests/api/test_chat_api.py \
+  backend/tests/api/test_locations_api.py \
+  backend/tests/integration/test_chat_flow.py \
+  backend/tests/integration/test_database_path.py \
+  backend/tests/test_bandari_url.py \
+  -q --tb=short
+
+# build فرانت‌اند
+npm ci --prefix frontend
+npm run build --prefix frontend
+
+# build برنامهٔ Neshan
+npm ci --prefix neshan-business-finder
+npm run build --prefix neshan-business-finder
 ```
+
+### آخرین نتیجهٔ ثبت‌شده
+
+| بررسی | نتیجه |
+|---|---|
+| تست‌های smoke بک‌اند منتخب | موفق — ۸ تست |
+| Build تولیدی فرانت‌اند | موفق |
+| Build تولیدی Neshan | موفق |
+| کامپایل کد بک‌اند با `compileall` | موفق |
+
+این نتایج محلی در ۲۰۲۶-۱۲-۲۹ اجرا شده‌اند؛ نتیجهٔ CI پس از push یا pull request
+در GitHub Actions ثبت می‌شود. کل مجموعهٔ قدیمی `pytest tests/` هنوز موفق اعلام
+نشده است و چند تست آن به دیتابیس/وابستگی‌های خارج از محیط و مسیرهای قدیمی وابسته‌اند.
 
 ## 🐞 عیب‌یابی رایج
 

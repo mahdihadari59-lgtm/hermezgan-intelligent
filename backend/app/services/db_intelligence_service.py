@@ -8,8 +8,9 @@ import logging
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from app.database_paths import HDP_DB_PATH, resolve_hdp_db_path
 
-DEFAULT_DB = "/data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db"
+DEFAULT_DB = str(HDP_DB_PATH)
 
 TEXT_COL_HINTS = (
     "title", "name", "question", "heading", "topic", "label",
@@ -20,13 +21,13 @@ TEXT_COL_HINTS = (
 class DBIntelligenceService:
     """
     Stage 7:
-    - uses the real /data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db
+    - uses the canonical local HDP database
     - introspects tables / columns
     - table-aware retrieval with generic ranking
     """
 
     def __init__(self, db_path: Optional[str] = None, max_per_table: int = 5) -> None:
-        self.db_path = db_path or os.getenv("HDP_RAG_DB_PATH") or DEFAULT_DB
+        self.db_path = str(resolve_hdp_db_path(db_path or os.getenv("HDP_RAG_DB_PATH")))
         self.max_per_table = max_per_table
         self._schema_cache: Dict[str, List[str]] = {}
 

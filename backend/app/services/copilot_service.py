@@ -5,11 +5,12 @@ import json
 import os
 import urllib.request
 from typing import Any, Dict, List, Optional
+from app.database_paths import HDP_DB_PATH, resolve_hdp_db_path
 
 from app.services.db_intelligence_service import DBIntelligenceService
 from app.services.query_planner_service import QueryPlannerService
 
-DEFAULT_DB = "/data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db"
+DEFAULT_DB = str(HDP_DB_PATH)
 DEFAULT_LLM_URL = "http://127.0.0.1:8080"
 DEFAULT_LLM_MODEL = "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"
 
@@ -20,7 +21,7 @@ class CopilotService:
     """
     Stage 6/7:
     - query planner
-    - db intelligence against real /data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db tables
+    - database intelligence against the canonical local HDP database
     - prompt assembly over the retrieved sources
     - still supports llama.cpp / fallback generation
     """
@@ -31,7 +32,7 @@ class CopilotService:
         llm_url: Optional[str] = None,
         model: Optional[str] = None,
     ) -> None:
-        self.db_path = db_path or os.getenv("HDP_RAG_DB_PATH") or DEFAULT_DB
+        self.db_path = str(resolve_hdp_db_path(db_path or os.getenv("HDP_RAG_DB_PATH")))
         self.llm_url = (llm_url or os.getenv("LLAMA_CPP_URL") or DEFAULT_LLM_URL).rstrip("/")
         self.model = model or os.getenv("LLAMA_CPP_MODEL") or DEFAULT_LLM_MODEL
 

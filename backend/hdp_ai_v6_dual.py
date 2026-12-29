@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Any
 from datetime import datetime
 from pathlib import Path
+from app.database_paths import HDP_DB_PATH
 
 import math
 
@@ -38,7 +39,7 @@ def _haversine_km(lat1, lon1, lat2, lon2):
 BASE_DIR = Path(__file__).parent
 
 BANDARI_DB_PATH = str(BASE_DIR / "bandari.db")
-HORMOZGAN_DB_PATH = "/data/data/com.termux/files/home/hormozgan_geo_project/hormozgan_data/hormozgan_master_final.db"
+HORMOZGAN_DB_PATH = str(HDP_DB_PATH)
 
 
 # ============================================================
